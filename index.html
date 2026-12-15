@@ -40,10 +40,11 @@ header{
   width:38px;height:38px;font-size:17px;cursor:pointer;
 }
 .icon-btn:hover{border-color:var(--acento)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 16px 4px}
-.stat{background:var(--painel);border:1px solid var(--borda);border-radius:12px;padding:10px 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 16px 4px}
+.stat{background:var(--painel);border:1px solid var(--borda);border-radius:12px;padding:9px 8px}
 .stat b{display:block;font-size:20px}
-.stat span{font-size:12px;color:var(--suave)}
+.stat span{font-size:11px;color:var(--suave)}
+.stat.q b{color:#a78bfa}
 .stat.j b{color:var(--jogando)}
 .stat.t b{color:var(--terminado)}
 .filtros{padding:10px 16px;display:flex;flex-direction:column;gap:10px}
@@ -90,6 +91,7 @@ header{
 .e-tenho{background:rgba(56,189,248,.14);color:var(--tenho)}
 .e-jogando{background:rgba(251,191,36,.14);color:var(--jogando)}
 .e-terminado{background:rgba(52,211,153,.14);color:var(--terminado)}
+.e-quero{background:rgba(167,139,250,.14);color:#a78bfa}
 .vazio{
   grid-column:1/-1;text-align:center;color:var(--suave);padding:50px 20px;
   background:var(--painel);border:1px dashed var(--borda);border-radius:16px;
@@ -163,6 +165,25 @@ label input:focus,label select:focus{border-color:var(--acento)}
   font-size:12px;color:var(--suave);line-height:1.5;background:var(--cartao);
   border-radius:10px;padding:10px 12px;border:1px solid var(--borda);margin:12px 0 0;
 }
+.fontes{background:var(--cartao);border:1px solid var(--borda);border-radius:12px;padding:12px 14px;margin:2px 0 14px;text-align:left}
+.fontes-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+.fontes-topo .nome{font-weight:800;font-size:13px;letter-spacing:.4px;color:var(--acento2)}
+.fontes-topo button{background:#232a3d;border:1px solid var(--borda);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;color:var(--suave)}
+.fontes-topo button:hover{border-color:var(--acento);color:var(--texto)}
+.fontes-topo button:disabled{opacity:.6;cursor:wait}
+.fontes-links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.fontes-links a{background:#232a3d;border:1px solid var(--borda);border-radius:8px;padding:7px 11px;font-size:12.5px;color:var(--texto);text-decoration:none;font-weight:600}
+.fontes-links a:hover{border-color:var(--acento);color:var(--acento2)}
+.fontes-linha{font-size:12.5px;color:var(--suave);margin:7px 0;line-height:1.55}
+.fontes-linha b{color:var(--texto)}
+.fontes-linha a{color:var(--acento2);text-decoration:none;font-weight:600}
+.pcResultado{display:flex;gap:10px;align-items:center;background:#232a3d;border:1px solid var(--borda);border-radius:10px;padding:8px 10px;margin-top:8px}
+.pcResultado img{width:46px;height:46px;object-fit:contain;border-radius:6px;background:#1a1c22;flex-shrink:0}
+.pcResultado .pci{flex:1;min-width:0}
+.pcResultado .pci b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--texto)}
+.pcResultado .pci small{color:var(--suave);font-size:11.5px}
+.pcPrecos{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--texto);margin-top:4px}
+.pcPrecos span{color:var(--suave);font-weight:500;margin-right:3px}
 .acoes{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .primario{
   background:linear-gradient(135deg,var(--acento),var(--acento2));border:none;
@@ -218,6 +239,7 @@ label input:focus,label select:focus{border-color:var(--acento)}
 
 <section class="stats" aria-label="Resumo">
   <div class="stat"><b id="stTotal">0</b><span>Total</span></div>
+  <div class="stat q"><b id="stQuero">0</b><span>Quero</span></div>
   <div class="stat j"><b id="stJogando">0</b><span>Jogando</span></div>
   <div class="stat t"><b id="stTerminados">0</b><span>Terminados</span></div>
 </section>
@@ -226,6 +248,7 @@ label input:focus,label select:focus{border-color:var(--acento)}
   <input id="fTexto" type="search" placeholder="Procurar na coleção…" autocomplete="off">
   <div class="chips" id="chipsEstado" role="group" aria-label="Filtrar por estado">
     <button class="chip ativa" data-estado="todos">Todos</button>
+    <button class="chip" data-estado="Quero">Quero</button>
     <button class="chip" data-estado="Tenho">Tenho</button>
     <button class="chip" data-estado="Jogando">Jogando</button>
     <button class="chip" data-estado="Terminado">Terminado</button>
@@ -275,6 +298,7 @@ label input:focus,label select:focus{border-color:var(--acento)}
       </label>
       <label>Estado
         <select name="estado">
+          <option>Quero</option>
           <option>Tenho</option>
           <option>Jogando</option>
           <option>Terminado</option>
@@ -288,6 +312,15 @@ label input:focus,label select:focus{border-color:var(--acento)}
       <label>Capa (URL da imagem)
         <input name="capa" maxlength="500" placeholder="https://… (opcional)" autocomplete="off">
       </label>
+    </div>
+    <div class="fontes">
+      <div class="fontes-topo"><span class="nome">FONTES EXTERNAS</span><button type="button" id="btnFontes">🔄 Pesquisar</button></div>
+      <div class="fontes-links">
+        <a id="lnkMetacritic" href="#" target="_blank" rel="noopener">Metacritic ↗</a>
+        <a id="lnkPrice" href="#" target="_blank" rel="noopener">PriceCharting ↗</a>
+        <a id="lnkArchive" href="#" target="_blank" rel="noopener">archive.org ↗</a>
+      </div>
+      <div id="fontesConteudo"></div>
     </div>
     <div class="acoes">
       <button type="submit" class="primario" id="btnGuardar">Guardar na coleção</button>
@@ -346,7 +379,7 @@ label input:focus,label select:focus{border-color:var(--acento)}
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'g-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
-const ESTADOS = ['Tenho', 'Jogando', 'Terminado'];
+const ESTADOS = ['Quero', 'Tenho', 'Jogando', 'Terminado'];
 
 /* ============ armazenamento: IndexedDB → localStorage → memória ============ */
 const LS_KEY = 'colecao-jogos';
@@ -421,13 +454,14 @@ const store = {
 let jogos = [], editandoId = null, deferredPrompt = null, resolverConfirm = null;
 const filtros = { texto: '', plataforma: 'todas', estado: 'todos', ordem: 'nome' };
 
-const slugEstado = e => ({ 'Tenho': 'tenho', 'Jogando': 'jogando', 'Terminado': 'terminado' }[e] || 'tenho');
+const slugEstado = e => ({ 'Quero': 'quero', 'Tenho': 'tenho', 'Jogando': 'jogando', 'Terminado': 'terminado' }[e] || 'tenho');
 
 async function recarregar() { jogos = await store.getAll(); renderTudo(); }
 function renderTudo() { renderStats(); renderPlataformas(); renderGrelha(); }
 
 function renderStats() {
   $('#stTotal').textContent = jogos.length;
+  $('#stQuero').textContent = jogos.filter(j => j.estado === 'Quero').length;
   $('#stJogando').textContent = jogos.filter(j => j.estado === 'Jogando').length;
   $('#stTerminados').textContent = jogos.filter(j => j.estado === 'Terminado').length;
 }
@@ -563,6 +597,58 @@ function mostrarAba(qual) {
   $('#abaDados').hidden = qual !== 'dados';
 }
 
+/* ============ fontes externas ============ */
+function renderFontesLinks(nome) {
+  const q = encodeURIComponent(nome || '');
+  const lm = $('#lnkMetacritic'), lp = $('#lnkPrice'), la = $('#lnkArchive');
+  if (lm) lm.href = 'https://www.metacritic.com/search/game/?q=' + q;
+  if (lp) lp.href = 'https://www.pricecharting.com/search-products?type=prices&q=' + q;
+  if (la) la.href = 'https://archive.org/search?query=' + q;
+}
+async function renderFontes(nome) {
+  renderFontesLinks(nome);
+  const zona = $('#fontesConteudo');
+  if (!zona) return;
+  const q = String(nome || '').trim();
+  if (!q) { zona.innerHTML = ''; return; }
+  zona.innerHTML = '<div class="fontes-linha">A pesquisar…</div>';
+  let pcHtml = '';
+  try {
+    const r = await fetch('https://www.pricecharting.com/api/search?q=' + encodeURIComponent(q));
+    if (r.ok) {
+      const d = await r.json();
+      const p = (d.products || []).find(x => x.hasProduct) || (d.products || [])[0];
+      if (p && (p.price1 || p.price2 || p.price3)) {
+        pcHtml = '<div class="pcResultado">' +
+          (p.imageUri ? '<img src="' + esc(p.imageUri) + '" alt="" onerror="this.remove()">' : '') +
+          '<div class="pci"><b>' + esc(p.productName || q) + '</b><small>' + esc(p.consoleName || '') + ' · PriceCharting</small>' +
+          '<div class="pcPrecos">' +
+          (p.price1 ? '<span>Usado</span>' + esc(p.price1) : '') +
+          (p.price2 ? '<span>Caixa</span>' + esc(p.price2) : '') +
+          (p.price3 ? '<span>Novo</span>' + esc(p.price3) : '') +
+          '</div></div></div>';
+      }
+    }
+  } catch (e) {}
+  let iaHtml = '';
+  try {
+    const r2 = await fetch('https://archive.org/advancedsearch.php?rows=3&output=json&fl[]=identifier&fl[]=title&fl[]=year&q=' +
+      encodeURIComponent('title:(' + q + ') AND mediatype:(software)'));
+    if (r2.ok) {
+      const d2 = await r2.json();
+      const docs = (((d2 || {}).response) || {}).docs || [];
+      iaHtml = docs.map(x => '<div class="fontes-linha">▸ <a href="https://archive.org/details/' +
+        encodeURIComponent(x.identifier) + '" target="_blank" rel="noopener">' +
+        esc(String(x.title || x.identifier)) + '</a>' + (x.year ? ' · ' + esc(String(x.year)) : '') + '</div>').join('');
+    }
+  } catch (e) {}
+  if (!pcHtml && !iaHtml) {
+    zona.innerHTML = '<div class="fontes-linha">Sem resultados nestas fontes — usa os links acima para abrir a pesquisa nos sites.</div>';
+  } else {
+    zona.innerHTML = pcHtml + (iaHtml ? '<div class="fontes-linha" style="margin-bottom:2px"><b>archive.org</b></div>' + iaHtml : '');
+  }
+}
+
 function abrirAdicionar() {
   editandoId = null;
   const f = $('#abaDados');
@@ -573,6 +659,8 @@ function abrirAdicionar() {
   $('#btnEliminar').hidden = true;
   $('#pesqQ').value = '';
   $('#pesqResultados').innerHTML = '';
+  renderFontesLinks('');
+  $('#fontesConteudo').innerHTML = '';
   mostrarAba('pesquisa');
   abrirSheet('#sheetJogo');
   setTimeout(() => $('#pesqQ').focus(), 250);
@@ -586,6 +674,7 @@ function abrirEditar(j) {
   f.estado.value = ESTADOS.includes(j.estado) ? j.estado : 'Tenho';
   f.ano.value = j.ano || '';
   f.capa.value = j.capa || '';
+  renderFontes(j.nome);
   $('#tituloSheet').textContent = 'Editar jogo';
   $('#btnGuardar').textContent = 'Guardar alterações';
   $('#btnEliminar').hidden = false;
@@ -713,6 +802,7 @@ document.querySelectorAll('.aba').forEach(b =>
   b.addEventListener('click', () => mostrarAba(b.dataset.aba)));
 
 $('#btnPesq').addEventListener('click', aoPesquisar);
+$('#btnFontes').addEventListener('click', () => renderFontes($('#abaDados').nome.value));
 $('#pesqQ').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); aoPesquisar(); } });
 
 $('#pesqResultados').addEventListener('click', e => {
@@ -724,6 +814,7 @@ $('#pesqResultados').addEventListener('click', e => {
   f.nome.value = x.titulo;
   if (x.capa) f.capa.value = x.capa;
   if (x.ano) f.ano.value = x.ano;
+  renderFontes(x.titulo);
   mostrarAba('dados');
   f.nome.focus();
   toast('Selecionado — escolhe plataforma e estado');

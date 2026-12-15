@@ -5,8 +5,10 @@ App para gerir a tua coleção de jogos, a funcionar no **PC e no telemóvel** (
 ## Funcionalidades
 
 - **Pesquisa automática** (Wikipédia): escreve o nome do jogo e a app preenche nome, capa e ano.
+- **Fontes externas** na ficha: preços atuais do **PriceCharting** (usado/caixa/novo), resultados no **archive.org** e ligações rápidas para **Metacritic**, PriceCharting e archive.org.
+  - Nota: a IMDb não cobre jogos (é cinema/séries — está na app Filmes & Séries).
 - **Entrada manual** para tudo o resto (nome, plataforma, estado, ano, URL da capa).
-- **Estados**: Tenho · Jogando · Terminado.
+- **Estados**: Quero · Tenho · Jogando · Terminado.
 - **Filtros**: texto, plataforma, estado + ordenação (A–Z ou mais recentes).
 - **Estatísticas rápidas**: total, a jogar, terminados.
 - **Exportar / Importar JSON**: cópia de segurança e transferência da coleção entre dispositivos.
